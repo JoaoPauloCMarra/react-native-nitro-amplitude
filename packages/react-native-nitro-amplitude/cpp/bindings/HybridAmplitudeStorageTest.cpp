@@ -1124,8 +1124,15 @@ void testGzipAmplitudePayloads() {
       "POST",
       {},
       large));
-  assert(!::NitroAmplitude::shouldGzipAmplitudeRequest(
-      "https://api2.amplitude.com/2/httpapi/delayed",
+  for (const std::string suffix : {"/delayed", "/delayed/", "/delayed?x=1", "/delayed#x"}) {
+    assert(!::NitroAmplitude::shouldGzipAmplitudeRequest(
+        "https://api2.amplitude.com/2/httpapi" + suffix,
+        "POST",
+        {},
+        large));
+  }
+  assert(::NitroAmplitude::shouldGzipAmplitudeRequest(
+      "https://api2.amplitude.com/2/httpapi?next=/delayed",
       "POST",
       {},
       large));

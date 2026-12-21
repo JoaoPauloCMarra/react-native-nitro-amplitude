@@ -117,6 +117,14 @@ bool isAmplitudeAuthority(std::string_view url) {
          loweredHost[loweredHost.size() - amplitudeDomain.size() - 1] == '.');
 }
 
+bool isDelayedEventsPath(std::string_view url) {
+    std::string_view path = url.substr(0, url.find_first_of("?#"));
+    while (path.ends_with('/')) {
+        path.remove_suffix(1);
+    }
+    return path.ends_with("/delayed");
+}
+
 } // namespace
 
 std::optional<std::string> gzipCompress(const std::string& input) {
@@ -174,7 +182,7 @@ bool shouldGzipAmplitudeRequest(
     }
     // analytics-core sends delayed events to `<serverUrl>/delayed` with
     // compression off, so the native layer must not compress them either.
-    if (!isAmplitudeAuthority(url) || url.ends_with("/delayed")) {
+    if (!isAmplitudeAuthority(url) || isDelayedEventsPath(url)) {
         return false;
     }
     if (hasHeader(headers, "Content-Encoding")) {

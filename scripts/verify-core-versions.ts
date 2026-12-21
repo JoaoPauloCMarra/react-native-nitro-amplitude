@@ -1,30 +1,30 @@
 const projectRoot = import.meta.dir + "/..";
 
 const expectedVersions = {
-  expo: "~58.1.0",
+  expo: "~58.1.4",
   "expo-asset": "~58.0.21",
   "expo-build-properties": "~58.0.12",
   "expo-constants": "~58.0.16",
   "expo-linking": "~58.0.17",
-  "expo-router": "~58.0.33",
+  "expo-router": "~58.1.1",
   "expo-splash-screen": "~58.0.15",
   "expo-system-ui": "~58.0.7",
   nitrogen: "0.37.2",
   react: "19.3.0",
   "react-dom": "19.3.0",
-  "react-native": "0.88.1",
-  "react-native-example": "0.88.1",
+  "react-native": "0.88.2",
+  "react-native-example": "0.88.2",
   "react-native-nitro-modules": "0.37.2",
   "react-native-nitro-modules-peer": ">=0.37.0 <0.38.0",
-  "babel-preset-expo": "~58.0.27",
+  "babel-preset-expo": "~58.0.31",
   // expo-router reaches these through optional peers and Bun installs them;
   // the example does not use them, so they are pinned by overrides only.
   "react-native-gesture-handler": "~3.3.0",
   "react-native-reanimated": "4.7.1",
-  "react-native-worklets": "0.13.0",
-  "@amplitude/analytics-core": "2.62.1",
+  "react-native-worklets": "0.13.3",
+  "@amplitude/analytics-core": "2.68.1",
   "@amplitude/analytics-connector": "^1.7.0",
-  "@amplitude/experiment-core": "^0.13.6",
+  "@amplitude/experiment-core": "^0.13.7",
   "@amplitude/ua-parser-js": "^0.7.33",
 } as const;
 

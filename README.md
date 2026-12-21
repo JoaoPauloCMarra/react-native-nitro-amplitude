@@ -4,8 +4,8 @@
 [![npm downloads](https://img.shields.io/npm/dm/react-native-nitro-amplitude?color=22c55e&label=downloads)](https://www.npmjs.com/package/react-native-nitro-amplitude)
 [![CI](https://github.com/JoaoPauloCMarra/react-native-nitro-amplitude/actions/workflows/ci.yml/badge.svg)](https://github.com/JoaoPauloCMarra/react-native-nitro-amplitude/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/react-native-nitro-amplitude?color=007ec6)](https://github.com/JoaoPauloCMarra/react-native-nitro-amplitude/blob/main/LICENSE)
-[![React Native](https://img.shields.io/badge/react--native-0.88.1-61dafb)](https://reactnative.dev/docs/0.88/getting-started-without-a-framework)
-[![Expo](https://img.shields.io/badge/expo-SDK%2058%20%28RN%200.88.1%29-000020)](https://docs.expo.dev/versions/v58.0.0/)
+[![React Native](https://img.shields.io/badge/react--native-0.88.2-61dafb)](https://reactnative.dev/docs/0.88/getting-started-without-a-framework)
+[![Expo](https://img.shields.io/badge/expo-SDK%2058%20%28RN%200.88.2%29-000020)](https://docs.expo.dev/versions/v58.0.0/)
 [![Nitro Modules](https://img.shields.io/badge/nitro--modules-%3E%3D0.37.0%20%3C0.38.0-black)](https://nitro.margelo.com/)
 [![TypeScript](https://img.shields.io/badge/typescript-6.0-3178c6)](https://www.typescriptlang.org/)
 
@@ -24,36 +24,36 @@ bun add react-native-nitro-amplitude react-native-nitro-modules
 
 ## Requirements and compatibility
 
-Compatibility for `0.15.0`:
+Compatibility for `0.16.0`:
 
-| Dependency                   | Supported range    | Tested baseline     |
-| ---------------------------- | ------------------ | ------------------- |
-| `react`                      | `>=18.2.0`         | `19.3.0`            |
-| `react-native`               | `>=0.77`           | `0.88.1`            |
-| `react-native-nitro-modules` | `>=0.37.0 <0.38.0` | `0.37.2`            |
-| Expo development builds      | SDK `>=53`         | SDK 58 (`~58.0.26`) |
+| Dependency                   | Supported range    | Tested baseline    |
+| ---------------------------- | ------------------ | ------------------ |
+| `react`                      | `>=18.2.0`         | `19.3.0`           |
+| `react-native`               | `>=0.77`           | `0.88.2`           |
+| `react-native-nitro-modules` | `>=0.37.0 <0.38.0` | `0.37.2`           |
+| Expo development builds      | SDK `>=53`         | SDK 58 (`~58.1.4`) |
 
 The package supports React Native `>=0.77` and Expo SDK `>=53`, the Nitro
-Modules `0.37` minimum. It is tested on React Native `0.88.1` and Expo SDK 58.
+Modules `0.37` minimum. It is tested on React Native `0.88.2` and Expo SDK 58.
 
 The iOS deployment target follows React Native's `min_ios_version_supported`.
 
-The package gate and example use React Native `0.88.1` with the Strict
+The package gate and example use React Native `0.88.2` with the Strict
 TypeScript API. `check:ci` also compiles the public source against React Native
 `0.87.0`'s Strict TypeScript API; this is a source type check, not the runtime
-baseline. Expo SDK 58 manages React Native `0.88.1`; do not override it in an
+baseline. Expo SDK 58 manages React Native `0.88.2`; do not override it in an
 Expo app.
 
 ### Upgrade from 0.7.x and earlier
 
-The `0.8.x`, `0.9.x`, `0.10.x`, `0.11.x`, `0.12.x`, and `0.13.x` lines keep the native peer boundary introduced in `0.7.0`:
+The `0.8.x`, `0.9.x`, `0.10.x`, `0.11.x`, `0.12.x`, `0.13.x`, `0.14.x`, and `0.15.x` lines keep the native peer boundary introduced in `0.7.0`:
 `react-native-nitro-amplitude` requires `react-native-nitro-modules`
 `>=0.37.0 <0.38.0`. Upgrade the Nitro package together with this package, then
 regenerate and rebuild native projects so the committed Nitro 0.37.2 bindings
 are compiled into the app:
 
 ```sh
-bun add react-native-nitro-amplitude@0.15.0 react-native-nitro-modules@0.37.2
+bun add react-native-nitro-amplitude@0.16.0 react-native-nitro-modules@0.37.2
 bunx expo prebuild
 ```
 
@@ -422,6 +422,7 @@ subpath and remain available from the root for compatibility.
   `pendingBodyBytes` from the native HTTP worker (bounded queue of 100
   requests, 2 concurrent workers). POST/PUT bodies of at least 1 KiB to
   `amplitude.com` or its DNS subdomains are gzip-compressed on the worker thread.
+  Delayed-event uploads (paths ending in `/delayed`) are not compressed.
   Custom hosts remain uncompressed, including hosts or paths that merely contain
   that text; malformed authorities and userinfo do not qualify.
 - `networkTimings`: the bounded list of recent analytics and experiment

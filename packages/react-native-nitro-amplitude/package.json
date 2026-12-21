@@ -1,6 +1,6 @@
 {
   "name": "react-native-nitro-amplitude",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Amplitude Analytics and Experiment SDK for React Native powered by Nitro Modules and C++ on native platforms, with web-compatible fetch and storage fallbacks.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
@@ -121,14 +121,14 @@
   },
   "dependencies": {
     "@amplitude/analytics-connector": "^1.7.0",
-    "@amplitude/analytics-core": "2.62.1",
-    "@amplitude/experiment-core": "^0.13.6",
+    "@amplitude/analytics-core": "2.68.1",
+    "@amplitude/experiment-core": "^0.13.7",
     "@amplitude/ua-parser-js": "^0.7.33",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@react-native/babel-preset": "^0.88.1",
-    "@types/react": "~19.3.0"
+    "@react-native/babel-preset": "^0.88.2",
+    "@types/react": "~19.3.4"
   },
   "peerDependencies": {
     "expo": ">=53.0.0",

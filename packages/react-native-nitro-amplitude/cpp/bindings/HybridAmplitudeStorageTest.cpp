@@ -1124,6 +1124,11 @@ void testGzipAmplitudePayloads() {
       "POST",
       {},
       large));
+  assert(!::NitroAmplitude::shouldGzipAmplitudeRequest(
+      "https://api2.amplitude.com/2/httpapi/delayed",
+      "POST",
+      {},
+      large));
   std::unordered_map<std::string, std::string> encoded{{"Content-Encoding", "br"}};
   assert(!::NitroAmplitude::shouldGzipAmplitudeRequest(
       "https://api2.amplitude.com/2/httpapi",

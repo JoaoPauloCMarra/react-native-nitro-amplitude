@@ -1,6 +1,6 @@
 # AGENTS.md - react-native-nitro-amplitude
 
-Nitro-powered Amplitude Analytics + Experiment SDK for React Native (Expo SDK 58 / RN 0.88.1 example; RN 0.87 source type check).
+Nitro-powered Amplitude Analytics + Experiment SDK for React Native (Expo SDK 58 / RN 0.88.2 example; RN 0.87 source type check).
 
 ## Package
 
@@ -68,7 +68,7 @@ projects; apps must not call `setContext` manually.
 
 - Legacy Amplitude SDK SQLite migration was removed; the package does not
   import data written by the legacy Amplitude SDK.
-- Default Amplitude HTTP endpoints gzip JSON bodies ≥ 1 KiB (`Content-Encoding: gzip`). Custom `serverUrl` hosts stay uncompressed. JSONL deletes use tombstones; see `docs/native-libraries.md`.
+- Default Amplitude HTTP endpoints gzip JSON bodies ≥ 1 KiB (`Content-Encoding: gzip`). Custom `serverUrl` hosts and delayed-event uploads (`.../delayed`) stay uncompressed. JSONL deletes use tombstones; see `docs/native-libraries.md`.
 - Web uses browser fetch and storage fallbacks without native Nitro bindings.
 - Smoke flows run deterministically in dry-run fixture mode; real-network
   example flows require keys from `apps/example/.env.local`.

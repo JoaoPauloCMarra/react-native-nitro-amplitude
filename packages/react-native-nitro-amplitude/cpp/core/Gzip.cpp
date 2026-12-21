@@ -172,7 +172,9 @@ bool shouldGzipAmplitudeRequest(
     if (body.size() < kMinGzipBodyBytes) {
         return false;
     }
-    if (!isAmplitudeAuthority(url)) {
+    // analytics-core sends delayed events to `<serverUrl>/delayed` with
+    // compression off, so the native layer must not compress them either.
+    if (!isAmplitudeAuthority(url) || url.ends_with("/delayed")) {
         return false;
     }
     if (hasHeader(headers, "Content-Encoding")) {

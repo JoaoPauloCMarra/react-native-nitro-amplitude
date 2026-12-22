@@ -4,6 +4,47 @@ All notable changes to this project are documented in this file.
 
 The format follows Keep a Changelog and the project adheres to SemVer.
 
+## [0.16.0] - 2026-12-21
+
+### Breaking changes
+
+- An event that sets `delay` is now sent to `<serverUrl>/delayed`, or to
+  `delayedEventsServerUrl` when it is set, without its `user_properties`.
+  Before, it went to the normal endpoint with the other events. If you use your
+  own server or proxy and send events with `delay`, add that route or set
+  `delayedEventsServerUrl`.
+- On web, URL query parameters decode `+` as a space and keep the text after a
+  second `=`. This changes the `deviceId` and UTM campaign values read from such
+  URLs. Write a literal `+` as `%2B`.
+
+### Added
+
+- The analytics options accept `delayedEventsServerUrl`, the URL for events that
+  set `delay`. It comes from `@amplitude/analytics-core`, which marks it as
+  experimental.
+
+### Changed
+
+- Updates `@amplitude/analytics-core` from `2.62.1` to `2.68.1` and
+  `@amplitude/experiment-core` from `^0.13.6` to `^0.13.7`.
+- A new event with the same `delay.id` and `insert_id` replaces the queued one,
+  whose promise resolves with code `0` and the message
+  `Stale event overwritten`.
+- On iOS and Android, requests to an Amplitude URL whose path ends in `/delayed`
+  are sent without gzip, because `@amplitude/analytics-core` turns compression
+  off for delayed events.
+- The package gate and example are tested on React Native `0.88.2` and Expo SDK
+  `58.1.4`. Peer ranges are unchanged.
+
+### Fixed
+
+- An `Identify` property set to an array that contains `null` is ignored.
+  Before, it threw a `TypeError`.
+- An invalid regular expression in an Experiment targeting rule no longer throws
+  during local evaluation. The condition does not match.
+- Unsent events restored at startup are saved to event storage once, not once
+  per event.
+
 ## [0.15.0] - 2026-11-26
 
 ### Breaking changes

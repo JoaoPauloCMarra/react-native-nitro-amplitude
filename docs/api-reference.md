@@ -33,7 +33,8 @@ before tearing the client down; events tracked after shutdown are not sent.
 ## Diagnostics
 
 Native HTTP POSTs/PUTs of at least 1 KiB to `*.amplitude.com` send
-`Content-Encoding: gzip`. Custom server URLs stay uncompressed.
+`Content-Encoding: gzip`. Custom server URLs and delayed-event uploads
+(`.../delayed`) stay uncompressed.
 
 - `getDiagnostics()` — analytics state plus native readiness per capability
   (`contextAvailable`, `storageAvailable`, `workerAvailable`,

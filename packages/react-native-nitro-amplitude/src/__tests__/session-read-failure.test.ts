@@ -230,7 +230,7 @@ describe("session storage read failures", () => {
     client.reset();
     await nextTask();
     store.failingReads = 0;
-    client.setSessionId(Date.now());
+    client.setSessionId((client.getSessionId() ?? 0) + 1);
     await nextTask();
 
     expect(client.config.optOut).toBe(true);
@@ -262,7 +262,7 @@ describe("session storage read failures", () => {
 
     await nextTask();
     store.failingReads = 0;
-    client.setSessionId(Date.now());
+    client.setSessionId((client.getSessionId() ?? 0) + 1);
     await nextTask();
 
     const identity =

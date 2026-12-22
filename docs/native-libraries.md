@@ -66,4 +66,6 @@ and the on-disk event/experiment queue.
 | libcurl      | Rejected. Platform HTTP adapters already run off the JS thread.                                 |
 
 Custom `serverUrl` hosts are not gzipped so local and mock transports keep
-plain JSON. An existing `Content-Encoding` header is left untouched.
+plain JSON. Delayed-event uploads (`.../delayed`) are not gzipped, as in
+`analytics-core`. An existing `Content-Encoding` header is left
+untouched.

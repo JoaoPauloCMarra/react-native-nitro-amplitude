@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 The format follows Keep a Changelog and the project adheres to SemVer.
 
+## [0.16.1] - 2026-12-28
+
+### Breaking changes
+
+- None.
+
+### Changed
+
+- Updated the example to Expo 58.1.5 and Expo Router 58.1.2. The example keeps React Native 0.88.2 and React 19.3.0.
+- Updated Expo Linking to 58.0.18 so web links preserve query values with spaces and special characters.
+
 ## [0.16.0] - 2026-12-21
 
 ### Breaking changes

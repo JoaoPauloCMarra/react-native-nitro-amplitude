@@ -1,13 +1,13 @@
 const projectRoot = import.meta.dir + "/..";
 
 const expectedVersions = {
-  expo: "~58.1.4",
+  expo: "~58.1.5",
   "expo-asset": "~58.0.21",
   "expo-build-properties": "~58.0.12",
   "expo-constants": "~58.0.16",
-  "expo-linking": "~58.0.17",
-  "expo-router": "~58.1.1",
-  "expo-splash-screen": "~58.0.15",
+  "expo-linking": "~58.0.18",
+  "expo-router": "~58.1.2",
+  "expo-splash-screen": "~58.0.16",
   "expo-system-ui": "~58.0.7",
   nitrogen: "0.37.2",
   react: "19.3.0",
@@ -16,7 +16,7 @@ const expectedVersions = {
   "react-native-example": "0.88.2",
   "react-native-nitro-modules": "0.37.2",
   "react-native-nitro-modules-peer": ">=0.37.0 <0.38.0",
-  "babel-preset-expo": "~58.0.31",
+  "babel-preset-expo": "~58.0.32",
   // expo-router reaches these through optional peers and Bun installs them;
   // the example does not use them, so they are pinned by overrides only.
   "react-native-gesture-handler": "~3.3.0",
